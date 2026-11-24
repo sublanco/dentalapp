@@ -3783,6 +3783,1323 @@ width: 100%;
         padding: 10px;
     }
 }
+/* =========================================
+   NUEVA IDENTIDAD - ODONTOLOGÍA DOLIANI
+========================================= */
+
+body {
+  background: var(--dental-fondo);
+  color: var(--dental-texto);
+}
+
+/* BARRA DE NAVEGACIÓN */
+
+.dental-navbar {
+  background: var(--dental-azul);
+  color: white;
+  border-bottom: none;
+}
+
+.dental-brand {
+  color: white;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.dental-links a {
+  color: white;
+}
+
+.dental-links a:hover {
+  color: #c5c9ed;
+}
+
+/* ENCABEZADO INSTITUCIONAL */
+
+.inicio-hero {
+  background: var(--dental-azul);
+  color: white;
+  border-radius: 10px;
+  padding: 45px 25px;
+  box-shadow: 0 6px 20px rgba(23, 24, 63, 0.15);
+}
+
+.identidad-institucional {
+  width: 100%;
+  text-align: center;
+}
+
+.inicio-hero h1 {
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  margin: 0 0 15px;
+}
+
+.inicio-hero p {
+  color: white;
+  font-size: 17px;
+}
+
+.nombre-profesional {
+  color: white;
+  margin-top: 12px;
+}
+
+/* BIENVENIDA Y TARJETAS */
+
+.inicio-bienvenida h2,
+.inicio-tarjeta h3,
+.inicio-tarjeta span {
+  color: var(--dental-azul);
+}
+
+.tarjeta-icono {
+  background: #eeeef5;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.inicio-tarjeta:hover {
+  border-color: #b5b6ce;
+}
+
+/* PIE DE PÁGINA */
+
+.inicio-footer span:first-child {
+  color: var(--dental-azul);
+}
+
+/* BOTONES PRINCIPALES */
+
+.btn-primary-dental,
+.btn-nuevo,
+.btn-guardar-paciente,
+.btn-crear-historia,
+.btn-editar-historia,
+.btn-guardar-crear,
+.btn-guardar {
+  background: var(--dental-azul);
+  color: white;
+}
+
+.btn-primary-dental:hover,
+.btn-nuevo:hover,
+.btn-guardar-paciente:hover,
+.btn-crear-historia:hover,
+.btn-editar-historia:hover,
+.btn-guardar-crear:hover,
+.btn-guardar:hover {
+  background: var(--dental-azul-hover);
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px) {
+  .dental-navbar-contenido {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .dental-brand {
+    font-size: 18px;
+  }
+}
+/* =========================================
+   LOGIN - ODONTOLOGÍA DOLIANI
+========================================= */
+
+.login-contenedor {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: var(--dental-fondo);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(23, 24, 63, 0.15);
+}
+
+.login-encabezado {
+  background: var(--dental-azul);
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.login-encabezado h1 {
+  color: white;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  margin: 0 0 12px;
+}
+
+.login-encabezado p {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.login-encabezado span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.login-cuerpo {
+  padding: 30px;
+}
+
+.login-cuerpo h2 {
+  color: var(--dental-azul);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.login-subtitulo {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.login-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.login-campo label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dental-azul);
+}
+
+.login-campo input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d4d8e2;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+  color: var(--dental-texto);
+  outline: none;
+}
+
+.login-campo input:focus {
+  border-color: var(--dental-azul);
+  box-shadow: 0 0 0 3px rgba(23, 24, 63, 0.08);
+}
+
+.login-boton {
+  width: 100%;
+  padding: 14px;
+  background: var(--dental-azul);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-boton:hover {
+  background: var(--dental-azul-hover);
+}
+
+.login-boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-error {
+  background: #fff1f1;
+  color: #a12626;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.login-footer {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 12px;
+  color: #64748b;
+}
+/* =========================================
+   PACIENTES - IDENTIDAD INSTITUCIONAL
+========================================= */
+
+.pagina-encabezado h1,
+.card-titulo h2,
+.buscador-titulo h2,
+.listado-encabezado h2,
+.ficha-encabezado h3 {
+  color: var(--dental-azul);
+}
+
+.pagina-icono,
+.ficha-icono,
+.avatar-paciente {
+  background: #eeeef5;
+  color: var(--dental-azul);
+}
+
+.tabla-pacientes th {
+  background: #eeeef5;
+  color: var(--dental-azul);
+}
+
+.tabla-pacientes tbody tr:hover {
+  background: #f5f5fa;
+}
+
+.buscador-input:focus-within,
+.campo-formulario input:focus,
+.campo-formulario textarea:focus {
+  border-color: var(--dental-azul);
+  box-shadow: 0 0 0 3px rgba(23, 24, 63, 0.1);
+}
+
+.accion.odontograma:hover {
+  background: #eeeef5;
+}
+
+.btn-nuevo {
+  box-shadow: 0 3px 8px rgba(23, 24, 63, 0.15);
+}/* =========================================
+   PANEL DEL PACIENTE - ODONTOLOGÍA DOLIANI
+========================================= */
+
+/* Identificación del paciente */
+
+.paciente-panel-avatar {
+  background: #eeeef5;
+  color: var(--dental-azul);
+}
+
+.paciente-panel-etiqueta {
+  color: var(--dental-azul);
+}
+
+.paciente-panel-identidad h2 {
+  color: var(--dental-azul);
+}
+
+/* Encabezados de las secciones */
+
+.paciente-panel-seccion-titulo h2 {
+  color: var(--dental-azul);
+}
+
+.paciente-panel-icono-seccion {
+  background: #eeeef5;
+  color: var(--dental-azul);
+}
+
+/* Bordes de las tarjetas */
+
+.paciente-panel-datos,
+.paciente-panel-bloque,
+.paciente-panel-cobertura,
+.paciente-panel-seccion {
+  border-color: #dfe1eb;
+}
+
+/* Información del paciente */
+
+.paciente-panel-info-item,
+.paciente-panel-cobertura-item {
+  background: #f8f9fc;
+  border-color: #dfe1eb;
+}
+
+.paciente-panel-info-item strong,
+.paciente-panel-cobertura-item strong {
+  color: var(--dental-azul);
+}
+
+/* Accesos a los módulos */
+
+.paciente-panel-tarjeta h3 {
+  color: var(--dental-azul);
+}
+
+.paciente-panel-tarjeta .panel-tarjeta-icono {
+  background: #eeeef5;
+  color: var(--dental-azul);
+}
+
+.paciente-panel-tarjeta .panel-tarjeta-enlace {
+  color: var(--dental-azul);
+}
+
+.paciente-panel-tarjeta:hover {
+  border-color: #b5b6ce;
+  background: #f8f9fc;
+}
+
+/* Botón volver */
+
+.btn-panel-volver {
+  background: var(--dental-azul);
+  color: white;
+  border-color: var(--dental-azul);
+}
+
+.btn-panel-volver:hover {
+  background: var(--dental-azul-hover);
+  color: white;
+}
+/* =========================================
+   PANEL DEL PACIENTE - DISEÑO COMPACTO
+========================================= */
+
+.paciente-panel-page {
+  padding: 15px 20px;
+}
+
+.paciente-panel-page .pagina-encabezado {
+  margin-bottom: 15px;
+}
+
+.paciente-panel-datos {
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  gap: 15px;
+}
+
+.paciente-panel-avatar {
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.paciente-panel-identidad h2 {
+  font-size: 21px;
+  margin: 5px 0;
+}
+
+.paciente-panel-subtitulo {
+  font-size: 13px;
+}
+
+.paciente-panel-bloque,
+.paciente-panel-cobertura,
+.paciente-panel-seccion {
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.paciente-panel-cobertura {
+  background: white;
+}
+
+.paciente-panel-seccion-titulo {
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.paciente-panel-seccion-titulo h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.paciente-panel-seccion-titulo p {
+  font-size: 13px;
+}
+
+.paciente-panel-icono-seccion {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+
+.paciente-panel-info-grid,
+.paciente-panel-cobertura-grid {
+  gap: 10px;
+}
+
+.paciente-panel-info-item,
+.paciente-panel-cobertura-item {
+  padding: 10px;
+  min-height: 0;
+}
+
+.paciente-panel-info-item strong,
+.paciente-panel-cobertura-item strong {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.paciente-panel-tarjetas {
+  gap: 12px;
+}
+
+.paciente-panel-tarjeta {
+  padding: 15px;
+  min-height: 0;
+  height: auto;
+  gap: 8px;
+}
+
+.paciente-panel-tarjeta .panel-tarjeta-icono {
+  width: 38px;
+  height: 38px;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+.paciente-panel-tarjeta h3 {
+  font-size: 17px;
+  margin: 5px 0;
+}
+
+.paciente-panel-tarjeta p {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 5px 0;
+}
+
+.paciente-panel-page .paciente-panel-tarjeta
+.panel-tarjeta-enlace {
+  color: var(--dental-azul);
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.btn-panel-volver {
+  margin-top: 10px;
+  padding: 9px 16px;
+}
+/* PANEL COMPACTO EN UNA PANTALLA */
+
+.paciente-panel-page {
+  padding: 10px 20px;
+}
+
+.paciente-panel-page .pagina-encabezado {
+  margin: 0 0 10px;
+}
+
+.paciente-panel-page .pagina-encabezado h1 {
+  font-size: 23px;
+  margin: 0;
+}
+
+.paciente-panel-datos {
+  padding: 10px 15px;
+  margin: 0 0 10px;
+}
+
+.paciente-panel-identidad {
+  text-align: left;
+}
+
+.paciente-panel-identidad h2 {
+  margin: 3px 0;
+  font-size: 19px;
+}
+
+.paciente-panel-bloque {
+  padding: 12px;
+  margin: 0 0 10px;
+}
+
+.paciente-panel-info-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.paciente-panel-info-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+
+.paciente-panel-info-item span {
+  font-size: 12px;
+  margin: 0;
+}
+
+.paciente-panel-info-item strong {
+  font-size: 14px;
+  margin: 0;
+}
+
+.paciente-panel-seccion {
+  padding: 5px 0;
+  margin: 0 0 10px;
+}
+
+.paciente-panel-seccion-titulo {
+  margin-bottom: 8px;
+}
+
+.paciente-panel-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  min-height: 0;
+  gap: 5px;
+}
+
+.paciente-panel-tarjeta h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Ocultar descripciones para ahorrar espacio */
+
+.paciente-panel-tarjeta p {
+  display: none;
+}
+
+.paciente-panel-page .paciente-panel-tarjeta
+.panel-tarjeta-enlace {
+  margin: 3px 0 0;
+  font-size: 12px;
+}
+
+.btn-panel-volver {
+  margin: 5px 0;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 750px) {
+  .paciente-panel-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .paciente-panel-info-grid,
+  .paciente-panel-tarjetas {
+    grid-template-columns: 1fr;
+  }
+}/* AJUSTE FINAL DE ALTURAS DEL PANEL */
+
+.paciente-panel-page {
+  padding: 8px 15px;
+  margin-top: 0;
+}
+
+.paciente-panel-page .pagina-encabezado {
+  margin-bottom: 8px;
+}
+
+.paciente-panel-datos {
+  padding: 8px 15px;
+  min-height: 0;
+}
+
+.paciente-panel-identidad {
+  line-height: 1.4;
+}
+
+.paciente-panel-identidad h2 {
+  margin: 3px 0;
+}
+
+.paciente-panel-info-item {
+  padding: 6px 10px;
+  min-height: 0;
+  line-height: 1.4;
+  gap: 4px;
+}
+
+.paciente-panel-seccion-titulo p {
+  display: none;
+}
+
+.paciente-panel-tarjeta {
+  padding: 8px;
+  min-height: 0;
+  gap: 4px;
+}
+
+.paciente-panel-tarjeta .panel-tarjeta-icono {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  margin: 0;
+}
+
+.paciente-panel-tarjeta h3 {
+  line-height: 1.3;
+  margin: 4px 0;
+}
+
+.paciente-panel-page .btn-panel-volver {
+  margin: 5px 0;
+}/* OPTIMIZACIÓN DEL ESPACIO VERTICAL */
+
+/* Contenedor principal */
+
+.dental-main {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Pantalla de inicio */
+
+.inicio {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.inicio-hero {
+  padding: 20px;
+  margin-bottom: 15px;
+  min-height: 0;
+}
+
+.inicio-hero h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+.inicio-bienvenida {
+  margin: 15px 0;
+}
+
+.inicio-bienvenida h2 {
+  font-size: 21px;
+}
+
+.inicio-bienvenida p {
+  font-size: 15px;
+}
+
+.inicio-tarjetas {
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.inicio-tarjeta {
+  padding: 15px;
+  min-height: 0;
+}
+
+.inicio-footer {
+  margin-top: 15px;
+  padding: 10px 0;
+}
+
+/* Panel del paciente */
+
+.paciente-panel-page .pagina-encabezado {
+  margin: 0 0 8px;
+}
+
+.paciente-panel-datos {
+  padding: 8px 12px;
+}
+
+.paciente-panel-etiqueta {
+  display: block;
+  line-height: 1.2;
+}
+
+.paciente-panel-subtitulo {
+  display: none;
+}
+
+.paciente-panel-tarjetas {
+  margin-top: 0;
+}
+
+.paciente-panel-tarjeta {
+  min-height: 0;
+  padding: 8px;
+}
+
+.paciente-panel-seccion {
+  margin-bottom: 5px;
+}/* Ajuste final del espacio vertical */
+
+.paciente-panel-page .pagina-icono {
+  width: 42px;
+  height: 42px;
+  font-size: 23px;
+}
+
+.paciente-panel-page .paciente-panel-seccion-titulo {
+  margin-bottom: 5px;
+}
+
+.paciente-panel-page .paciente-panel-tarjetas {
+  margin-top: 0;
+  gap: 10px;
+}
+
+.paciente-panel-page .paciente-panel-tarjeta {
+  padding: 6px 10px;
+}
+
+.paciente-panel-page .btn-panel-volver {
+  margin: 0;
+}
+
+.paciente-panel-page {
+  padding-bottom: 5px;
+}/* ==========================================
+   HISTORIA CLÍNICA COMPACTA
+========================================== */
+
+.historia-page {
+    padding: 15px;
+    text-align: left;
+}
+
+.historia-page .pagina-encabezado {
+    margin-bottom: 12px;
+}
+
+.historia-page .pagina-encabezado h1 {
+    font-size: 23px;
+    margin: 0;
+}
+
+.historia-page .historia-card {
+    padding: 14px;
+    margin-bottom: 12px;
+    border-top: 3px solid #19193d;
+}
+
+.historia-page .historia-card-titulo {
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.historia-page .historia-card-titulo h2 {
+    font-size: 17px;
+    color: #19193d;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.historia-page .historia-seccion-icono {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    background: #ececf4;
+}
+
+.historia-page .historia-datos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.historia-page .dato-historia {
+    padding: 10px;
+    min-height: 0;
+    background: #f5f6fa;
+    overflow-wrap: anywhere;
+}
+
+.historia-page .historia-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.historia-page .historia-dato {
+    padding: 8px;
+    min-height: 0;
+    font-size: 14px;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+}
+
+.historia-page .historia-observacion,
+.historia-page .historia-observaciones {
+    padding: 10px;
+    overflow-wrap: anywhere;
+}
+
+.historia-page .btn-editar-historia,
+.historia-page .btn-volver-historia,
+.historia-page .btn-crear-historia {
+    background: #19193d;
+    color: white;
+}
+
+@media (max-width: 1000px) {
+    .historia-page .historia-datos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .historia-page .historia-datos-grid,
+    .historia-page .historia-lista {
+        grid-template-columns: 1fr;
+    }
+}/* HISTORIA CLÍNICA EN DOS COLUMNAS */
+
+.historia-page {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.historia-page > .pagina-encabezado,
+.historia-page > .paciente-historia-card,
+.historia-page > .historia-acciones-finales,
+.historia-page > .historia-vacia,
+.historia-page > .historia-error,
+.historia-page > .historia-cargando,
+.historia-page > .historia-card:last-of-type {
+    grid-column: 1 / -1;
+}
+
+.historia-page .historia-card {
+    margin: 0;
+    min-width: 0;
+    padding: 12px;
+}
+
+.historia-page .historia-dato,
+.historia-page .dato-historia {
+    padding: 8px;
+    gap: 4px;
+    line-height: 1.4;
+}
+
+.historia-page .historia-card-titulo {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+}
+
+.historia-page .historia-card-titulo span {
+    font-size: 12px;
+}
+
+@media (max-width: 850px) {
+    .historia-page {
+        grid-template-columns: 1fr;
+    }
+}/* =========================================
+   EDITAR HISTORIA CLÍNICA - DISEÑO COMPACTO
+========================================= */
+
+.editar-historia-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px;
+    color: #191936;
+}
+
+/* Encabezado */
+
+.editar-historia-page .pagina-encabezado {
+    margin-bottom: 15px;
+    padding: 0;
+}
+
+.editar-historia-page .pagina-encabezado h1 {
+    font-size: 23px;
+    color: #191936;
+    margin: 0;
+}
+
+.editar-historia-page .pagina-encabezado p {
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.editar-historia-page .pagina-icono {
+    width: 42px;
+    height: 42px;
+    font-size: 23px;
+    background: #ececf4;
+}
+
+/* Formulario en dos columnas */
+
+.editar-historia-page .formulario-historia {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+/* Tarjetas */
+
+.editar-historia-page .editar-historia-card {
+    min-width: 0;
+    padding: 14px;
+    margin: 0;
+    border-radius: 12px;
+    border: 1px solid #dce0ea;
+    border-top: 3px solid #191936;
+    background: #ffffff;
+}
+
+/* Títulos */
+
+.editar-historia-page .editar-card-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+}
+
+.editar-historia-page .editar-card-titulo h2 {
+    font-size: 16px;
+    color: #191936;
+    margin: 0;
+}
+
+.editar-historia-page .editar-seccion-icono {
+    width: 32px;
+    height: 32px;
+    font-size: 19px;
+    background: #ececf4;
+}
+
+/* Campos del formulario */
+
+.editar-historia-page .editar-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.editar-historia-page .campo-historia {
+    min-width: 0;
+    margin-bottom: 6px;
+    gap: 5px;
+}
+
+.editar-historia-page .campo-historia label {
+    font-size: 13px;
+    text-align: left;
+    color: #191936;
+}
+
+.editar-historia-page input:not([type="checkbox"]),
+.editar-historia-page textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    font-size: 14px;
+    border: 1px solid #d5d9e5;
+    border-radius: 7px;
+    background: #f8f9fc;
+}
+
+.editar-historia-page textarea {
+    height: 65px;
+    min-height: 65px;
+    resize: vertical;
+}
+
+/* Preguntas y casillas */
+
+.editar-historia-page .preguntas-historia {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.editar-historia-page .check-historia {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    margin: 0;
+    font-size: 14px;
+    text-align: left;
+}
+
+.editar-historia-page input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: #191936;
+}
+
+/* Informe médico a todo el ancho */
+
+.editar-historia-page .editar-historia-card:nth-of-type(9) {
+    grid-column: 1 / -1;
+}
+
+/* Botones */
+
+.editar-historia-page .editar-historia-acciones {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.editar-historia-page .btn-editar-guardar,
+.editar-historia-page .btn-editar-cancelar {
+    background: #191936;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 900px) {
+    .editar-historia-page .formulario-historia {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .editar-historia-page .editar-form-grid {
+        grid-template-columns: 1fr;
+    }
+}/* Ajuste compacto del formulario de historia clínica */
+
+@media (min-width: 1100px) {
+    .editar-historia-page .formulario-historia {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .editar-historia-page .editar-historia-card:nth-of-type(9) {
+        grid-column: auto;
+    }
+}
+
+.editar-historia-page .editar-historia-card {
+    padding: 10px;
+}
+
+.editar-historia-page .editar-card-titulo {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+}
+
+.editar-historia-page .preguntas-historia {
+    gap: 3px;
+}
+
+.editar-historia-page .check-historia {
+    padding: 2px 0;
+}
+
+.editar-historia-page textarea {
+    height: 55px;
+    min-height: 55px;
+}/* Ajuste compacto del formulario de historia clínica */
+
+@media (min-width: 1100px) {
+    .editar-historia-page .formulario-historia {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .editar-historia-page .editar-historia-card:nth-of-type(9) {
+        grid-column: auto;
+    }
+}
+
+.editar-historia-page .editar-historia-card {
+    padding: 10px;
+}
+
+.editar-historia-page .editar-card-titulo {
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+}
+
+.editar-historia-page .preguntas-historia {
+    gap: 3px;
+}
+
+.editar-historia-page .check-historia {
+    padding: 2px 0;
+}
+
+.editar-historia-page textarea {
+    height: 55px;
+    min-height: 55px;
+}
+/* Evitar desbordamiento de campos en historia clínica */
+.historia-form input,
+.historia-form textarea,
+.historia-form select {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+}
+/* Ajustar los campos condicionales */
+input.input-condicional {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    box-sizing: border-box;
+}
+/* CREAR HISTORIA CLÍNICA - DISEÑO COMPACTO */
+
+.crear-historia-page {
+    padding: 15px;
+    color: #171735;
+}
+
+.crear-historia-page .pagina-encabezado {
+    margin-bottom: 15px;
+}
+
+.crear-historia-page h1 {
+    font-size: 22px;
+    color: #171735;
+}
+
+.crear-historia-page .formulario-historia {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.crear-historia-page .crear-historia-card {
+    padding: 12px;
+    margin: 0;
+    min-width: 0;
+    border-top: 3px solid #171735;
+    border-radius: 12px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.crear-historia-page .crear-card-titulo {
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.crear-historia-page .crear-card-titulo h2 {
+    font-size: 15px;
+    color: #171735;
+    margin: 0;
+}
+
+.crear-historia-page .crear-card-titulo span {
+    display: none;
+}
+
+.crear-historia-page .crear-seccion-icono {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    background: #ededf4;
+}
+
+.crear-historia-page .crear-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.crear-historia-page .campo-historia {
+    min-width: 0;
+}
+
+.crear-historia-page .preguntas-historia {
+    gap: 8px;
+}
+
+.crear-historia-page .check-historia {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.crear-historia-page input:not([type="checkbox"]),
+.crear-historia-page textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-left: 0;
+    padding: 8px 10px;
+    font-size: 14px;
+    background: #f5f6fa;
+    border: 1px solid #d4d8e8;
+    border-radius: 6px;
+}
+
+.crear-historia-page textarea {
+    min-height: 55px;
+    resize: vertical;
+}
+
+.crear-historia-page input[type="checkbox"] {
+    accent-color: #171735;
+}
+
+.crear-historia-page .crear-historia-acciones {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.crear-historia-page .btn-crear {
+    background: #171735;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+}
+
+/* Adaptación a pantallas más pequeñas */
+
+@media (max-width: 1000px) {
+    .crear-historia-page .formulario-historia {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .crear-historia-page .formulario-historia {
+        grid-template-columns: 1fr;
+    }
+}
 
 
 

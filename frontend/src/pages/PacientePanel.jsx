@@ -100,20 +100,27 @@ function PacientePanel() {
                 </div>
             </section>
 
-            {/* Datos personales */}
+            {/* Datos personales y cobertura médica */}
+
             <section className="paciente-panel-bloque">
+
                 <div className="paciente-panel-seccion-titulo">
-                    <span className="paciente-panel-icono-seccion">📋</span>
+                    <span className="paciente-panel-icono-seccion">
+                        📋
+                    </span>
+
                     <div>
-                        <h2>Datos personales</h2>
-                        <p>Información de identificación y contacto.</p>
+                        <h2>Datos personales y cobertura médica</h2>
                     </div>
                 </div>
 
                 <div className="paciente-panel-info-grid">
+
                     <div className="paciente-panel-info-item">
                         <span>DNI</span>
-                        <strong>{paciente.dni || "No registrado"}</strong>
+                        <strong>
+                            {paciente.dni || "No registrado"}
+                        </strong>
                     </div>
 
                     <div className="paciente-panel-info-item">
@@ -140,34 +147,23 @@ function PacientePanel() {
                             {paciente.email || "No registrado"}
                         </strong>
                     </div>
-                </div>
-            </section>
 
-            {/* Cobertura médica */}
-            <section className="paciente-panel-cobertura">
-                <div className="paciente-panel-seccion-titulo">
-                    <span className="paciente-panel-icono-seccion">🏥</span>
-                    <div>
-                        <h2>Cobertura médica</h2>
-                        <p>Datos de la obra social del paciente.</p>
-                    </div>
-                </div>
-
-                <div className="paciente-panel-cobertura-grid">
-                    <div className="paciente-panel-cobertura-item">
+                    <div className="paciente-panel-info-item">
                         <span>Obra social</span>
                         <strong>
                             {paciente.obra_social || "No registrada"}
                         </strong>
                     </div>
 
-                    <div className="paciente-panel-cobertura-item">
+                    <div className="paciente-panel-info-item">
                         <span>Número de afiliado</span>
                         <strong>
                             {paciente.numero_afiliado || "No registrado"}
                         </strong>
                     </div>
+
                 </div>
+
             </section>
 
             {/* Accesos a las funciones del sistema */}

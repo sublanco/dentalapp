@@ -66,74 +66,82 @@ export default function Login({ onLogin }) {
   }
 
   return (
-    <div
-      style={{
-        maxWidth: "420px",
-        margin: "70px auto",
-        padding: "35px",
-        background: "white",
-        borderRadius: "16px",
-        boxShadow: "0 8px 30px rgba(0,0,0,0.1)",
-        textAlign: "center",
-      }}
-    >
-      <div style={{ fontSize: "50px" }}>🦷</div>
+    <div className="login-contenedor">
 
-      <h1>Doliani Dental</h1>
-      <p>Sistema de gestión odontológica</p>
-      <p>Dra. Laura Doliani</p>
+      <div className="login-card">
 
-      <h2>Iniciar sesión</h2>
+        <div className="login-encabezado">
+          <h1>Odontología Doliani</h1>
+          <p>Sistema de gestión odontológica</p>
+          <span>Dra. Laura Doliani</span>
+        </div>
 
-      <form onSubmit={iniciarSesion}>
-        <input
-          type="email"
-          placeholder="Correo electrónico"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          autoComplete="username"
-          style={{
-            width: "100%",
-            padding: "12px",
-            marginBottom: "15px",
-            boxSizing: "border-box",
-          }}
-        />
+        <div className="login-cuerpo">
 
-        <input
-          type="password"
-          placeholder="Contraseña"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          autoComplete="current-password"
-          style={{
-            width: "100%",
-            padding: "12px",
-            marginBottom: "15px",
-            boxSizing: "border-box",
-          }}
-        />
+          <h2>Iniciar sesión</h2>
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
+          <p className="login-subtitulo">
+            Ingresá tus credenciales para acceder al sistema.
+          </p>
 
-        <button
-          type="submit"
-          disabled={cargando}
-          style={{
-            width: "100%",
-            padding: "12px",
-            background: "#168aad",
-            color: "white",
-            border: "none",
-            borderRadius: "8px",
-            cursor: "pointer",
-          }}
-        >
-          {cargando ? "Ingresando..." : "Ingresar"}
-        </button>
-      </form>
+          <form onSubmit={iniciarSesion}>
+
+            <div className="login-campo">
+              <label htmlFor="email">
+                Correo electrónico
+              </label>
+
+              <input
+                id="email"
+                type="email"
+                placeholder="Correo electrónico"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                autoComplete="username"
+              />
+            </div>
+
+            <div className="login-campo">
+              <label htmlFor="password">
+                Contraseña
+              </label>
+
+              <input
+                id="password"
+                type="password"
+                placeholder="Contraseña"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                autoComplete="current-password"
+              />
+            </div>
+
+            {error && (
+              <p className="login-error" role="alert">
+                {error}
+              </p>
+            )}
+
+            <button
+              className="login-boton"
+              type="submit"
+              disabled={cargando}
+            >
+              {cargando ? "Ingresando..." : "Ingresar"}
+            </button>
+
+          </form>
+
+          <div className="login-footer">
+            Acceso exclusivo para personal autorizado
+          </div>
+
+        </div>
+
+      </div>
+
     </div>
   );
 }

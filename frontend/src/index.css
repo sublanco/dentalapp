@@ -305,3 +305,23 @@ code {
     overflow-x: auto;
   }
 }
+/* ==========================================
+   IDENTIDAD VISUAL - ODONTOLOGÍA DOLIANI
+   ========================================== */
+
+:root {
+  --dental-azul: #17183f;
+  --dental-azul-hover: #292b59;
+  --dental-blanco: #ffffff;
+  --dental-fondo: #f2f5f8;
+  --dental-texto: #343a40;
+
+  --text: var(--dental-texto);
+  --text-h: var(--dental-azul);
+  --bg: var(--dental-fondo);
+  --accent: var(--dental-azul);
+  --accent-bg: rgba(23, 24, 63, 0.08);
+  --accent-border: rgba(23, 24, 63, 0.3);
+
+  color-scheme: light;
+}

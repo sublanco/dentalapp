@@ -19,30 +19,23 @@ function Inicio() {
       {/* ENCABEZADO */}
 
       <div className="inicio-hero">
+        <div className="identidad-institucional">
+          <h1>Odontología Doliani</h1>
 
-        <div className="logo-principal">
-          🦷
-        </div>
-
-        <div>
-          <h1>Doliani Dental</h1>
-
-          <p>
-            Sistema de gestión odontológica
-          </p>
+          <p>Sistema de gestión odontológica</p>
 
           <span className="nombre-profesional">
             Dra. Laura Doliani
           </span>
+
         </div>
 
       </div>
 
-
       <div className="inicio-bienvenida">
 
         <h2>
-          Bienvenido a Doliani Dental
+          Bienvenida a Odontología Doliani
         </h2>
 
         <p>
@@ -144,26 +137,17 @@ function Inicio() {
           <span>
             Disponible desde Pacientes
           </span>
-
         </div>
-
       </div>
-
-
       {/* PIE */}
-
       <div className="inicio-footer">
-
         <span>
-          🦷 Doliani Dental
+          Odontología Doliani
         </span>
-
         <span>
           Dra. Laura Doliani
         </span>
-
       </div>
-
     </div>
   );
 }
@@ -251,8 +235,7 @@ function App() {
       <nav className="dental-navbar">
         <div className="dental-navbar-contenido">
           <Link to="/" className="dental-brand">
-            <span className="dental-brand-icon">🦷</span>
-            <span>Doliani Dental</span>
+            <span>Odontología Doliani</span>
           </Link>
 
           <div className="dental-links">
@@ -310,7 +293,7 @@ function App() {
             path="/historias-clinicas/:id/editar"
             element={<EditarHistoriaClinica />}
           />
-               </Routes>
+        </Routes>
       </main>
 
       {/* Agenda disponible en todas las pantallas */}

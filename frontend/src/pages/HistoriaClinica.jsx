@@ -158,7 +158,7 @@ function HistoriaClinica() {
 
   return (<div className="historia-page">
 
-    ```
+
     {/* ENCABEZADO */}
 
     <div className="pagina-encabezado">
@@ -398,9 +398,10 @@ function HistoriaClinica() {
 
       <div className="historia-observacion">
 
-        {Array.isArray(historia.afecciones)
-          ? historia.afecciones.join(", ")
-          : historia.afecciones || "Ninguna"}
+        {(Array.isArray(historia.afecciones)
+          ? historia.afecciones.join(", ").trim()
+          : historia.afecciones?.trim())
+          || "Sin afecciones registradas"}
 
       </div>
 
