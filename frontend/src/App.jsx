@@ -9,6 +9,7 @@ import EditarHistoriaClinica from "./pages/EditarHistoriaClinica";
 import PacientePanel from "./pages/PacientePanel";
 import { useEffect, useState } from "react";
 import Login from "./pages/Login";
+import Agenda from "./Agenda";
 
 
 function Inicio() {
@@ -309,11 +310,14 @@ function App() {
             path="/historias-clinicas/:id/editar"
             element={<EditarHistoriaClinica />}
           />
-        </Routes>
+               </Routes>
       </main>
+
+      {/* Agenda disponible en todas las pantallas */}
+      <Agenda />
+
     </BrowserRouter>
   );
 }
 
-export default App;
-
+export default App; 

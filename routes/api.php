@@ -1,12 +1,11 @@
-
 <?php
-
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\HistoriaClinicaController;
 use App\Http\Controllers\ConsultaController;
 use App\Http\Controllers\OdontogramaPiezaController;
+use App\Http\Controllers\TurnoController;
 
 // Inicio de sesión público
 Route::post('/login', [AuthController::class, 'login']);
@@ -41,5 +40,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/pacientes/{pacienteId}/odontograma', [OdontogramaPiezaController::class, 'index']);
     Route::post('/pacientes/{pacienteId}/odontograma', [OdontogramaPiezaController::class, 'store']);
     Route::delete('/odontograma-piezas/{id}', [OdontogramaPiezaController::class, 'destroy']);
+
+    // Agenda de turnos
+    Route::get('/turnos', [TurnoController::class, 'index']);
+    Route::post('/turnos', [TurnoController::class, 'store']);
+    Route::put('/turnos/{id}', [TurnoController::class, 'update']);
+    Route::delete('/turnos/{id}', [TurnoController::class, 'destroy']);
 
 });

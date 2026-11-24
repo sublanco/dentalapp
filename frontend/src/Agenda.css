@@ -1,0 +1,348 @@
+
+/* AGENDA DOLIANI DENTAL */
+
+.agenda-panel {
+  position: fixed;
+  top: 85px;
+  right: 15px;
+  bottom: 20px;
+  width: 350px;
+  max-width: calc(100vw - 30px);
+  background: #faf5e8;
+  border: 1px solid #d4c8ad;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px #00000030;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: Georgia, serif;
+}
+
+.agenda-panel * {
+  box-sizing: border-box;
+}
+
+/* Portada */
+
+.agenda-portada {
+  background: #315d65;
+  color: white;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.agenda-portada h2 {
+  margin: 0;
+  font-size: 23px;
+  color: white;
+}
+
+.agenda-portada button {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* Espirales metálicos */
+
+.agenda-espirales {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 10px;
+  background: #e9e0ce;
+  flex-shrink: 0;
+}
+
+.agenda-espirales span {
+  width: 9px;
+  height: 23px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    #454545,
+    #c4c4c4,
+    #777,
+    #333
+  );
+  box-shadow: 2px 3px 3px #00000030;
+  transform: translateY(-5px);
+}
+
+/* Hoja de papel */
+
+.agenda-hoja {
+  background: #fdf8eb;
+  padding: 15px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  color: #514c42;
+}
+
+/* Fecha principal */
+
+.agenda-navegacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.agenda-fecha {
+  text-align: center;
+  color: #315d65;
+}
+
+.agenda-dia {
+  font-size: 52px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.agenda-fecha h3 {
+  margin: 5px 0;
+  font-size: 18px;
+  text-transform: capitalize;
+  color: #315d65;
+}
+
+.agenda-fecha p {
+  margin: 0;
+  text-transform: capitalize;
+  color: #817662;
+}
+
+.agenda-navegacion button {
+  background: transparent;
+  border: none;
+  color: #315d65;
+  font-size: 23px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* Calendario */
+
+.agenda-calendario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.agenda-calendario input,
+.agenda-calendario button {
+  border: 1px solid #c9c1ad;
+  border-radius: 5px;
+  padding: 7px;
+  background: #fffdf6;
+  color: #315d65;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.agenda-calendario button:last-child {
+  background: #315d65;
+  color: white;
+}
+
+/* Encabezado de los renglones */
+
+.agenda-encabezado {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  color: #315d65;
+  font-size: 13px;
+  font-weight: bold;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #bfb5a0;
+}
+
+/* Renglones de papel */
+
+.agenda-renglon {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  width: 100%;
+  min-height: 47px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #d9d1bf;
+  border-radius: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+
+.agenda-renglon:hover {
+  background: #eee7d5;
+}
+
+.agenda-hora {
+  color: #817662;
+  font-size: 13px;
+  padding: 12px 5px;
+  border-right: 1px solid #d7a09a;
+}
+
+/* Anotaciones en tinta azul */
+
+.agenda-anotacion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 7px 10px;
+  color: #234f85;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.agenda-anotacion strong {
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.agenda-anotacion em {
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+/* Formulario para anotar turnos */
+
+.agenda-formulario {
+  position: sticky;
+  bottom: 0;
+  background: #fffdf5;
+  border: 1px solid #c9bda4;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 15px;
+  box-shadow: 0 -4px 15px #00000015;
+}
+
+.agenda-formulario h3 {
+  color: #315d65;
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.agenda-formulario label {
+  display: block;
+  color: #315d65;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.agenda-formulario input {
+  display: block;
+  width: 100%;
+  border: 1px solid #d5cbb6;
+  border-radius: 5px;
+  padding: 9px;
+  margin-bottom: 12px;
+  background: #fffef9;
+  color: #234f85;
+  font-size: 14px;
+}
+
+.agenda-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.agenda-acciones button {
+  border: none;
+  border-radius: 5px;
+  padding: 9px 12px;
+  cursor: pointer;
+  background: #315d65;
+  color: white;
+}
+
+.agenda-acciones button:nth-child(2) {
+  background: #e5dfd0;
+  color: #514c42;
+}
+
+.agenda-acciones button:nth-child(3) {
+  background: #a64b4b;
+}
+
+/* Botón de agenda minimizada */
+
+.agenda-boton-flotante {
+  position: fixed;
+  right: 20px;
+  bottom: 25px;
+  z-index: 1000;
+  background: #315d65;
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 4px 15px #00000030;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* Mensajes de error */
+
+.agenda-error {
+  background: #fbe6e6;
+  color: #a52a2a;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.agenda-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 600px) {
+  .agenda-panel {
+    top: 70px;
+    right: 10px;
+    bottom: 10px;
+    width: calc(100vw - 20px);
+    max-width: none;
+  }
+}
+/* Mantener visible la fecha de la agenda */
+
+.agenda-navegacion {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fdf8eb;
+  padding: 10px 0;
+}
+/* Mejorar la lectura de las anotaciones */
+
+.agenda-anotacion strong {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.agenda-anotacion em {
+  font-size: 15px;
+}
+
+.agenda-hora {
+  font-size: 14px;
+}
+
+.agenda-renglon {
+  min-height: 55px;
+}

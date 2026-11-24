@@ -286,3 +286,22 @@ code {
 .consulta-card .dato-medico {
   margin-bottom: 15px;
 }
+/* ==========================================
+   DISTRIBUCIÓN DEL SISTEMA CON AGENDA
+   ========================================== */
+
+@media (min-width: 1100px) {
+  #root:has(.agenda-panel) {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 380px;
+  }
+
+  #root:has(.agenda-panel) .dental-main {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+  }
+}
