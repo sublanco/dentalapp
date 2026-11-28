@@ -1,0 +1,233 @@
+.ficha-integral {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #171735;
+    text-align: left;
+}
+
+.ficha-integral * {
+    box-sizing: border-box;
+}
+
+.ficha-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.ficha-encabezado h1 {
+    font-size: 25px;
+    margin: 0 0 5px;
+    color: #171735;
+}
+
+.ficha-encabezado p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.ficha-identificacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(23, 23, 53, 0.05);
+}
+
+.ficha-identidad {
+    flex: 1;
+    min-width: 200px;
+}
+
+.ficha-identidad > span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #64748b;
+}
+
+.ficha-identidad h2 {
+    font-size: 25px;
+    margin: 5px 0;
+    text-transform: capitalize;
+}
+
+.ficha-identidad p {
+    margin: 5px 0;
+    color: #475569;
+}
+
+.ficha-afiliado {
+    background: #fff0b3;
+    border: 1px solid #e6c65c;
+    border-left: 5px solid #d4a017;
+    border-radius: 10px;
+    padding: 15px 22px;
+    min-width: 240px;
+    max-width: 100%;
+}
+
+.ficha-afiliado span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #735600;
+    margin-bottom: 6px;
+}
+
+.ficha-afiliado strong {
+    display: block;
+    font-size: 27px;
+    color: #171735;
+    overflow-wrap: anywhere;
+}
+
+.ficha-seccion {
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(23, 23, 53, 0.05);
+}
+
+.ficha-seccion h2 {
+    color: #171735;
+    font-size: 18px;
+    margin: 0 0 15px;
+}
+
+.ficha-datos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ficha-dato {
+    background: #f5f6fa;
+    border: 1px solid #dce0ed;
+    border-radius: 8px;
+    padding: 12px;
+    min-width: 0;
+}
+
+.ficha-dato span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.ficha-dato strong {
+    display: block;
+    font-size: 14px;
+    color: #171735;
+    overflow-wrap: anywhere;
+}
+
+.ficha-observaciones {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f5f6fa;
+    border-radius: 8px;
+}
+
+.ficha-observaciones h3 {
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+.ficha-observaciones p {
+    font-size: 14px;
+    margin: 0;
+    color: #475569;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ficha-seccion-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ficha-seccion-encabezado h2 {
+    margin: 0;
+}
+
+.ficha-descripcion {
+    font-size: 14px;
+    color: #64748b;
+    margin: 12px 0 0;
+}
+
+.ficha-boton {
+    background: #171735;
+    color: #ffffff;
+    border: 1px solid #171735;
+    border-radius: 7px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ficha-boton:hover {
+    background: #303052;
+}
+
+.ficha-boton:focus-visible {
+    outline: 3px solid #7896ce;
+    outline-offset: 2px;
+}
+
+.ficha-archivado {
+    display: inline-block;
+    background: #fff0b3;
+    color: #735600;
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .ficha-datos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ficha-integral {
+        padding: 10px;
+    }
+
+    .ficha-datos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-afiliado {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ficha-encabezado h1 {
+        font-size: 21px;
+    }
+}

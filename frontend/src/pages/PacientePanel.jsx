@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { apiFetch } from "../api";
+import "./FichaIntegral.css";
 
 function PacientePanel() {
     const { id } = useParams();
@@ -41,7 +42,6 @@ function PacientePanel() {
         return (
             <div className="paciente-panel-page">
                 <div className="paciente-panel-mensaje">
-                    <span>🦷</span>
                     <h2>Cargando paciente...</h2>
                 </div>
             </div>
@@ -54,6 +54,7 @@ function PacientePanel() {
                 <div className="paciente-panel-mensaje">
                     <h2>No se pudo cargar el paciente</h2>
                     <p>{error || "El paciente no existe."}</p>
+
                     <button
                         className="btn-panel-volver"
                         onClick={() => navigate("/pacientes")}
@@ -65,98 +66,106 @@ function PacientePanel() {
         );
     }
 
-    const inicial = paciente.nombre?.charAt(0).toUpperCase() || "P";
-
     return (
-        <div className="paciente-panel-page">
-            <header className="pagina-encabezado">
-                <div className="titulo-con-icono">
-                    <span className="pagina-icono">👤</span>
-                    <div>
-                        <h1>Panel del paciente</h1>
-                        <p>Información y gestión odontológica</p>
-                    </div>
+        <div className="ficha-integral">
+
+            <header className="ficha-encabezado">
+                <div>
+                    <h1>Ficha integral del paciente</h1>
+                    <p>Información y gestión odontológica</p>
                 </div>
+
+                <button
+                    type="button"
+                    className="ficha-boton"
+                    onClick={() => navigate("/pacientes")}
+                >
+                    ← Volver a pacientes
+                </button>
             </header>
 
             {/* Identificación del paciente */}
-            <section className="paciente-panel-datos">
-                <div className="paciente-panel-avatar">
-                    {inicial}
-                </div>
 
-                <div className="paciente-panel-identidad">
-                    <span className="paciente-panel-etiqueta">
-                        FICHA DEL PACIENTE
-                    </span>
+            <section className="ficha-identificacion">
+
+                <div className="ficha-identidad">
+                    <span>PACIENTE</span>
 
                     <h2>
-                        {paciente.nombre} {paciente.apellido}
+                        {paciente.apellido}, {paciente.nombre}
                     </h2>
 
-                    <p className="paciente-panel-subtitulo">
-                        Información personal y cobertura médica
+                    <p>
+                        Obra social:{" "}
+                        {paciente.obra_social || "No registrada"}
                     </p>
+
+                    {Boolean(Number(paciente.archivado)) && (
+                        <strong className="ficha-archivado">
+                            Paciente archivado
+                        </strong>
+                    )}
                 </div>
+
+                <div className="ficha-afiliado">
+                    <span>NÚMERO DE ASOCIADO</span>
+
+                    <strong>
+                        {paciente.numero_afiliado || "No registrado"}
+                    </strong>
+                </div>
+
             </section>
 
-            {/* Datos personales y cobertura médica */}
+            {/* 1. Datos personales */}
 
-            <section className="paciente-panel-bloque">
+            <section className="ficha-seccion">
 
-                <div className="paciente-panel-seccion-titulo">
-                    <span className="paciente-panel-icono-seccion">
-                        📋
-                    </span>
+                <h2>1. Datos personales y cobertura médica</h2>
 
-                    <div>
-                        <h2>Datos personales y cobertura médica</h2>
-                    </div>
-                </div>
+                <div className="ficha-datos-grid">
 
-                <div className="paciente-panel-info-grid">
-
-                    <div className="paciente-panel-info-item">
+                    <div className="ficha-dato">
                         <span>DNI</span>
                         <strong>
                             {paciente.dni || "No registrado"}
                         </strong>
                     </div>
 
-                    <div className="paciente-panel-info-item">
+                    <div className="ficha-dato">
                         <span>Fecha de nacimiento</span>
                         <strong>
                             {paciente.fecha_nacimiento
                                 ? new Date(
-                                    `${paciente.fecha_nacimiento}T00:00:00`
+                                    `${paciente.fecha_nacimiento.slice(0, 10)}T00:00:00`
                                 ).toLocaleDateString("es-AR")
                                 : "No registrada"}
                         </strong>
                     </div>
 
-                    <div className="paciente-panel-info-item">
+                    <div className="ficha-dato">
                         <span>Teléfono</span>
                         <strong>
                             {paciente.telefono || "No registrado"}
                         </strong>
                     </div>
 
-                    <div className="paciente-panel-info-item">
+                    <div className="ficha-dato">
                         <span>Correo electrónico</span>
-                        <strong className="paciente-panel-texto-largo">
+                        <strong>
                             {paciente.email || "No registrado"}
                         </strong>
                     </div>
 
-                    <div className="paciente-panel-info-item">
-                        <span>Obra social</span>
+                    <div className="ficha-dato">
+                        <span>Obra social / Mutual</span>
                         <strong>
                             {paciente.obra_social || "No registrada"}
                         </strong>
                     </div>
 
-                    <div className="paciente-panel-info-item">
-                        <span>Número de afiliado</span>
+                    <div className="ficha-dato">
+                        <span>Número de asociado</span>
                         <strong>
                             {paciente.numero_afiliado || "No registrado"}
                         </strong>
@@ -164,84 +173,90 @@ function PacientePanel() {
 
                 </div>
 
-            </section>
-
-            {/* Accesos a las funciones del sistema */}
-            <section className="paciente-panel-seccion">
-                <div className="paciente-panel-seccion-titulo">
-                    <span className="paciente-panel-icono-seccion">🦷</span>
-                    <div>
-                        <h2>Gestión odontológica</h2>
-                        <p>
-                            Seleccioná la sección que querés consultar o
-                            administrar.
-                        </p>
-                    </div>
+                <div className="ficha-observaciones">
+                    <h3>Observaciones del paciente</h3>
+                    <p>
+                        {paciente.observaciones ||
+                            "Sin observaciones registradas."}
+                    </p>
                 </div>
 
-                <div className="paciente-panel-tarjetas">
-                    <button
-                        type="button"
-                        className="paciente-panel-tarjeta historia"
-                        onClick={() =>
-                            navigate(`/historias-clinicas/${paciente.id}`)
-                        }
-                    >
-                        <span className="panel-tarjeta-icono">📋</span>
-                        <h3>Historia Clínica</h3>
-                        <p>
-                            Consultá los antecedentes y datos médicos del
-                            paciente.
-                        </p>
-                        <span className="panel-tarjeta-enlace">
-                            Ver historia clínica →
-                        </span>
-                    </button>
+            </section>
+
+            {/* 2. Consulta del día */}
+
+            <section className="ficha-seccion">
+
+                <div className="ficha-seccion-encabezado">
+                    <h2>2. Consulta del día</h2>
 
                     <button
                         type="button"
-                        className="paciente-panel-tarjeta consultas"
+                        className="ficha-boton"
                         onClick={() =>
                             navigate(`/pacientes/${paciente.id}/consultas`)
                         }
                     >
-                        <span className="panel-tarjeta-icono">📅</span>
-                        <h3>Consultas</h3>
-                        <p>
-                            Registrá y consultá las visitas odontológicas.
-                        </p>
-                        <span className="panel-tarjeta-enlace">
-                            Ver consultas →
-                        </span>
+                        Ver consultas
                     </button>
+                </div>
+
+                <p className="ficha-descripcion">
+                    Registro de tratamientos realizados durante
+                    la atención odontológica.
+                </p>
+
+            </section>
+
+            {/* 3. Historia clínica */}
+
+            <section className="ficha-seccion">
+
+                <div className="ficha-seccion-encabezado">
+                    <h2>3. Historia clínica</h2>
 
                     <button
                         type="button"
-                        className="paciente-panel-tarjeta odontograma"
+                        className="ficha-boton"
+                        onClick={() =>
+                            navigate(`/historias-clinicas/${paciente.id}`)
+                        }
+                    >
+                        Ver historia clínica
+                    </button>
+                </div>
+
+                <p className="ficha-descripcion">
+                    Antecedentes médicos, alergias, medicamentos
+                    y demás información clínica.
+                </p>
+
+            </section>
+
+            {/* 4. Odontograma */}
+
+            <section className="ficha-seccion">
+
+                <div className="ficha-seccion-encabezado">
+                    <h2>4. Odontograma</h2>
+
+                    <button
+                        type="button"
+                        className="ficha-boton"
                         onClick={() =>
                             navigate(`/pacientes/${paciente.id}/odontograma`)
                         }
                     >
-                        <span className="panel-tarjeta-icono">🦷</span>
-                        <h3>Odontograma</h3>
-                        <p>
-                            Consultá y registrá el estado de las piezas
-                            dentales.
-                        </p>
-                        <span className="panel-tarjeta-enlace">
-                            Ver odontograma →
-                        </span>
+                        Ver odontograma
                     </button>
                 </div>
+
+                <p className="ficha-descripcion">
+                    Registro del estado de las piezas dentales.
+                </p>
+
             </section>
 
-            <button
-                type="button"
-                className="btn-panel-volver"
-                onClick={() => navigate("/pacientes")}
-            >
-                ← Volver a pacientes
-            </button>
         </div>
     );
 }
