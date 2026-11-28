@@ -11,15 +11,22 @@ class ConsultaController extends Controller
     // =========================================
     // LISTAR CONSULTAS
     // =========================================
+    public function index(Request $request)
+    {
+    $datos = $request->validate([
+        'paciente_id' => 'sometimes|required|integer|exists:pacientes,id',
+    ]);
 
-public function index()
-{
     $consultas = Consulta::with([
         'paciente',
         'detalles',
         'anuladaPor:id,name'
     ])
+        ->when(isset($datos['paciente_id']), function ($query) use ($datos) {
+            $query->where('paciente_id', $datos['paciente_id']);
+        })
         ->orderBy('fecha_consulta', 'desc')
+        ->orderBy('id', 'desc')
         ->get();
 
     $consultas->each(function ($consulta) {
@@ -38,6 +45,8 @@ public function index()
 
     return response()->json($consultas);
 }
+
+
  // =========================================
     // CREAR CONSULTA
     // =========================================

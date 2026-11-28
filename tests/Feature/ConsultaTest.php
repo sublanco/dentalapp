@@ -818,4 +818,68 @@ class ConsultaTest extends TestCase
             'codigo' => '02.02',
         ]);
     }
+
+public function test_filtra_consultas_por_paciente(): void
+{
+    $usuario = User::factory()->create();
+
+    $this->actingAs($usuario, 'web');
+
+    $paciente1 = Paciente::create([
+        'nombre' => 'Juan',
+        'apellido' => 'Prueba',
+        'dni' => '99999991',
+        'fecha_nacimiento' => '1985-05-15',
+        'telefono' => '0000000000',
+        'email' => 'juan@example.test',
+        'obra_social' => 'Mutual de prueba',
+        'numero_afiliado' => '001001',
+    ]);
+
+    $paciente2 = Paciente::create([
+        'nombre' => 'Ana',
+        'apellido' => 'Prueba',
+        'dni' => '99999992',
+        'fecha_nacimiento' => '1990-06-20',
+        'telefono' => '0000000000',
+        'email' => 'ana@example.test',
+        'obra_social' => 'Mutual de prueba',
+        'numero_afiliado' => '001002',
+    ]);
+
+    $this->postJson('/api/consultas', [
+        'paciente_id' => $paciente1->id,
+        'fecha_consulta' => '2026-11-28',
+        'observaciones' => 'Consulta de Juan',
+        'detalles' => [
+            [
+                'numero_diente' => '16',
+                'cara' => 'O',
+                'codigo' => '02.01',
+            ],
+        ],
+    ])->assertCreated();
+
+    $this->postJson('/api/consultas', [
+        'paciente_id' => $paciente2->id,
+        'fecha_consulta' => '2026-11-28',
+        'observaciones' => 'Consulta de Ana',
+    ])->assertCreated();
+
+    $respuesta = $this->getJson(
+        '/api/consultas?paciente_id=' . $paciente1->id
+    );
+
+    $respuesta->assertOk()
+        ->assertJsonCount(1)
+        ->assertJsonPath('0.paciente_id', $paciente1->id)
+        ->assertJsonPath('0.observaciones', 'Consulta de Juan')
+        ->assertJsonPath('0.detalles.0.codigo', '02.01')
+        ->assertJsonMissing([
+            'paciente_id' => $paciente2->id,
+        ]);
+
+    $this->assertDatabaseCount('consultas', 2);
+}
+
 }
