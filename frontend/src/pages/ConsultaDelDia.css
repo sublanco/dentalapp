@@ -1,0 +1,252 @@
+.consulta-dia {
+  width: 100%;
+  color: #171735;
+  box-sizing: border-box;
+}
+
+.consulta-dia-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.consulta-dia label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #171735;
+}
+
+.consulta-dia input,
+.consulta-dia textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #171735;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.consulta-dia input:focus,
+.consulta-dia textarea:focus {
+  outline: none;
+  border-color: #555580;
+  box-shadow: 0 0 0 3px rgba(23, 23, 53, 0.08);
+}
+
+/* Fecha */
+
+.consulta-dia-fecha {
+  max-width: 220px;
+  margin-bottom: 20px;
+}
+
+/* Tabla de tratamientos */
+
+.consulta-dia-tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+}
+
+.consulta-dia-tabla {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.consulta-dia-tabla th {
+  background: #171735;
+  color: white;
+  padding: 12px 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.consulta-dia-tabla td {
+  padding: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.consulta-dia-tabla tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.consulta-dia-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.consulta-dia-tabla input {
+  text-align: center;
+}
+
+.consulta-dia-tabla th:nth-child(1) {
+  width: 22%;
+}
+
+.consulta-dia-tabla th:nth-child(2) {
+  width: 18%;
+}
+
+.consulta-dia-tabla th:nth-child(3) {
+  width: 18%;
+}
+
+.consulta-dia-tabla th:nth-child(4) {
+  width: 24%;
+}
+
+.consulta-dia-tabla th:nth-child(5) {
+  width: 18%;
+}
+
+/* Botones */
+
+.consulta-dia button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.consulta-dia-quitar {
+  background: #fff1f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 8px 10px;
+}
+
+.consulta-dia-quitar:hover {
+  background: #fee2e2;
+}
+
+.consulta-dia-agregar {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #171735;
+}
+
+.consulta-dia-agregar:hover {
+  background: #e2e8f0;
+}
+
+/* Observaciones */
+
+.consulta-dia-observaciones {
+  margin-top: 24px;
+}
+
+.consulta-dia-observaciones textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Acciones principales */
+
+.consulta-dia-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.consulta-dia-guardar {
+  background: #171735;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+}
+
+.consulta-dia-guardar:hover {
+  background: #303055;
+}
+
+.consulta-dia-limpiar {
+  background: white;
+  color: #171735;
+  border: 1px solid #cbd5e1;
+  padding: 12px 22px;
+}
+
+.consulta-dia button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mensajes */
+
+.consulta-dia-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 15px;
+}
+
+.consulta-dia-exito {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 15px;
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 600px) {
+  .consulta-dia-fecha {
+    max-width: 100%;
+  }
+
+  .consulta-dia-acciones button {
+    flex: 1;
+  }
+}
+/* Selector de piezas dentales */
+
+.consulta-dia-selector-diente {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #171735;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.consulta-dia-selector-diente:focus {
+  outline: none;
+  border-color: #555580;
+  box-shadow: 0 0 0 3px rgba(23, 23, 53, 0.08);
+}
+
+.consulta-dia-selector-diente optgroup {
+  font-weight: bold;
+  color: #171735;
+}
+
+.consulta-dia-selector-diente option {
+  font-weight: normal;
+  color: #171735;
+}

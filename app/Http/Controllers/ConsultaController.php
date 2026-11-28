@@ -62,12 +62,18 @@ class ConsultaController extends Controller
 
         'detalles' => 'nullable|array',
         'detalles.*' => 'required|array:numero_diente,cara,codigo',
-        'detalles.*.numero_diente' => 'nullable|string|max:10',
+        'detalles.*.numero_diente' => [
+        'nullable',
+         'string',
+        'regex:/^([1-4][1-8]|[5-8][1-5])$/D',
+        ],
         'detalles.*.cara' => 'nullable|string|max:50',
         'detalles.*.codigo' => 'required|string|max:30',
-    ]);
-
-    $detalles = $datos['detalles'] ?? [];
+        ], [
+    'detalles.*.numero_diente.regex' =>
+        'El número ingresado no corresponde a una pieza dental válida.',
+        ]);
+     $detalles = $datos['detalles'] ?? [];
 
     unset($datos['detalles']);
 
@@ -144,9 +150,16 @@ class ConsultaController extends Controller
 
         'detalles' => 'sometimes|array',
         'detalles.*' => 'required|array:numero_diente,cara,codigo',
-        'detalles.*.numero_diente' => 'nullable|string|max:10',
+        'detalles.*.numero_diente' => [
+        'nullable',
+        'string',
+        'regex:/^([1-4][1-8]|[5-8][1-5])$/D',
+        ],
         'detalles.*.cara' => 'nullable|string|max:50',
         'detalles.*.codigo' => 'required|string|max:30',
+        ], [
+        'detalles.*.numero_diente.regex' =>
+        'El número ingresado no corresponde a una pieza dental válida.',
     ]);
 
     return DB::transaction(function () use ($datos, $id) {

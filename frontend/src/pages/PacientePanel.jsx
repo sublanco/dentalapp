@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { apiFetch } from "../api";
 import "./FichaIntegral.css";
+import ConsultaDelDia from "./ConsultaDelDia";
+import HistorialConsultas from "./HistorialConsultas";
 
 function PacientePanel() {
     const { id } = useParams();
@@ -10,6 +12,7 @@ function PacientePanel() {
     const [paciente, setPaciente] = useState(null);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
+    const [revisionConsultas, setRevisionConsultas] = useState(0);
 
     useEffect(() => {
         async function obtenerPaciente() {
@@ -189,23 +192,28 @@ function PacientePanel() {
 
                 <div className="ficha-seccion-encabezado">
                     <h2>2. Consulta del día</h2>
-
-                    <button
-                        type="button"
-                        className="ficha-boton"
-                        onClick={() =>
-                            navigate(`/pacientes/${paciente.id}/consultas`)
-                        }
-                    >
-                        Ver consultas
-                    </button>
                 </div>
 
-                <p className="ficha-descripcion">
-                    Registro de tratamientos realizados durante
-                    la atención odontológica.
-                </p>
+                {Number(paciente.archivado) === 1 ? (
+                    <p>
+                        El paciente está archivado.
+                        Reactivalo para registrar nuevas consultas.
+                    </p>
+                ) : (
+                    <ConsultaDelDia
+                        key={paciente.id}
+                        pacienteId={paciente.id}
+                        onConsultaGuardada={() =>
+                            setRevisionConsultas((anterior) => anterior + 1)
+                        }
+                    />
+                )}
 
+                <HistorialConsultas
+                    key={`historial-${paciente.id}`}
+                    pacienteId={paciente.id}
+                    revision={revisionConsultas}
+                />
             </section>
 
             {/* 3. Historia clínica */}

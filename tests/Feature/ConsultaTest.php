@@ -881,5 +881,256 @@ public function test_filtra_consultas_por_paciente(): void
 
     $this->assertDatabaseCount('consultas', 2);
 }
+private function prepararPacientePruebaDental(): Paciente
+{
+    $usuario = User::factory()->create();
+
+    $this->actingAs($usuario, 'web');
+
+    return Paciente::create([
+        'nombre' => 'Paciente',
+        'apellido' => 'Prueba Dental',
+        'dni' => '99999980',
+        'fecha_nacimiento' => '1985-05-15',
+        'telefono' => '0000000000',
+        'email' => 'dental@example.test',
+        'obra_social' => 'Mutual de prueba',
+        'numero_afiliado' => '001234580/01',
+    ]);
+}
+// CP-12: Denticion permanente
+public function test_aceptar_diente_permanente(): void
+{
+    $paciente = $this->prepararPacientePruebaDental();
+
+    $respuesta = $this->postJson('/api/consultas', [
+        'paciente_id' => $paciente->id,
+        'fecha_consulta' => '2026-11-28',
+        'detalles' => [
+            [
+                'numero_diente' => '18',
+                'cara' => 'O',
+                'codigo' => '02.01',
+            ],
+        ],
+    ]);
+
+    $respuesta->assertCreated();
+
+    $this->assertDatabaseHas('consulta_detalles', [
+        'consulta_id' => $respuesta->json('id'),
+        'numero_diente' => '18',
+        'codigo' => '02.01',
+    ]);
+}
+
+// CP-13: Denticion temporal
+public function test_aceptar_diente_temporal(): void
+{
+    $paciente = $this->prepararPacientePruebaDental();
+
+    $respuesta = $this->postJson('/api/consultas', [
+        'paciente_id' => $paciente->id,
+        'fecha_consulta' => '2026-11-28',
+        'detalles' => [
+            [
+                'numero_diente' => '55',
+                'cara' => 'O',
+                'codigo' => '02.01',
+            ],
+        ],
+    ]);
+
+    $respuesta->assertCreated();
+
+    $this->assertDatabaseHas('consulta_detalles', [
+        'consulta_id' => $respuesta->json('id'),
+        'numero_diente' => '55',
+        'codigo' => '02.01',
+    ]);
+}
+
+// CP-14: Prestacion sin pieza dental
+public function test_aceptar_prestacion_sin_diente(): void
+{
+    $paciente = $this->prepararPacientePruebaDental();
+
+    $respuesta = $this->postJson('/api/consultas', [
+        'paciente_id' => $paciente->id,
+        'fecha_consulta' => '2026-11-28',
+        'detalles' => [
+            [
+                'numero_diente' => null,
+                'cara' => null,
+                'codigo' => '01.01',
+            ],
+        ],
+    ]);
+
+    $respuesta->assertCreated();
+
+    $this->assertDatabaseHas('consulta_detalles', [
+        'consulta_id' => $respuesta->json('id'),
+        'numero_diente' => null,
+        'cara' => null,
+        'codigo' => '01.01',
+    ]);
+}
+public function test_rechazar_diente_19(): void
+{
+    $paciente = $this->prepararPacientePruebaDental();
+
+    $respuesta = $this->postJson('/api/consultas', [
+        'paciente_id' => $paciente->id,
+        'fecha_consulta' => '2026-11-28',
+        'detalles' => [
+            [
+                'numero_diente' => '19',
+                'cara' => 'O',
+                'codigo' => '02.01',
+            ],
+        ],
+    ]);
+
+    $respuesta->assertStatus(422);
+
+    $respuesta->assertJsonValidationErrors([
+        'detalles.0.numero_diente',
+    ]);
+
+    $this->assertSame(
+    'El número ingresado no corresponde a una pieza dental válida.',
+    $respuesta->json('errors')['detalles.0.numero_diente'][0]
+);
+
+    $this->assertDatabaseCount('consultas', 0);
+    $this->assertDatabaseCount('consulta_detalles', 0);
+}
+public function test_rechazar_modificacion_con_diente_invalido(): void
+{
+    // ARRANGE: preparar una consulta válida
+
+    $paciente = $this->prepararPacientePruebaDental();
+
+    $creacion = $this->postJson('/api/consultas', [
+        'paciente_id' => $paciente->id,
+        'fecha_consulta' => '2026-11-28',
+        'observaciones' => 'Consulta original',
+        'detalles' => [
+            [
+                'numero_diente' => '16',
+                'cara' => 'O',
+                'codigo' => '02.01',
+            ],
+        ],
+    ]);
+
+    $creacion->assertCreated();
+
+    $consultaId = $creacion->json('id');
+
+    // ACT: intentar una modificación incorrecta
+
+    $respuesta = $this->putJson(
+        "/api/consultas/{$consultaId}",
+        [
+            'paciente_id' => $paciente->id,
+            'fecha_consulta' => '2026-11-28',
+            'observaciones' => 'Modificacion incorrecta',
+            'detalles' => [
+                [
+                    'numero_diente' => '99',
+                    'cara' => 'M',
+                    'codigo' => '02.02',
+                ],
+            ],
+        ]
+    );
+
+    // ASSERT: CP-18 - Rechazar la modificación
+
+    $respuesta->assertStatus(422);
+
+    $respuesta->assertJsonValidationErrors([
+        'detalles.0.numero_diente',
+    ]);
+
+    // ASSERT: CP-19 - Conservar los datos originales
+
+    $this->assertDatabaseCount('consultas', 1);
+
+    $this->assertDatabaseCount('consulta_detalles', 1);
+
+    $this->assertDatabaseHas('consultas', [
+        'id' => $consultaId,
+        'paciente_id' => $paciente->id,
+        'observaciones' => 'Consulta original',
+    ]);
+
+    $this->assertDatabaseHas('consulta_detalles', [
+        'consulta_id' => $consultaId,
+        'numero_diente' => '16',
+        'cara' => 'O',
+        'codigo' => '02.01',
+    ]);
+
+    $this->assertDatabaseMissing('consulta_detalles', [
+        'consulta_id' => $consultaId,
+        'numero_diente' => '99',
+    ]);
+}
+// CP-16: Rechazar el diente 99
+public function test_rechazar_diente_99(): void
+{
+    $paciente = $this->prepararPacientePruebaDental();
+
+    $respuesta = $this->postJson('/api/consultas', [
+        'paciente_id' => $paciente->id,
+        'fecha_consulta' => '2026-11-28',
+        'detalles' => [
+            [
+                'numero_diente' => '99',
+                'cara' => 'O',
+                'codigo' => '02.01',
+            ],
+        ],
+    ]);
+
+    $respuesta->assertStatus(422);
+
+    $respuesta->assertJsonValidationErrors([
+        'detalles.0.numero_diente',
+    ]);
+
+    $this->assertDatabaseCount('consultas', 0);
+    $this->assertDatabaseCount('consulta_detalles', 0);
+}
+
+// CP-17: Rechazar letras en el número de diente
+public function test_rechazar_letras_en_numero_diente(): void
+{
+    $paciente = $this->prepararPacientePruebaDental();
+
+    $respuesta = $this->postJson('/api/consultas', [
+        'paciente_id' => $paciente->id,
+        'fecha_consulta' => '2026-11-28',
+        'detalles' => [
+            [
+                'numero_diente' => 'ABC',
+                'cara' => 'O',
+                'codigo' => '02.01',
+            ],
+        ],
+    ]);
+
+    $respuesta->assertStatus(422);
+
+    $respuesta->assertJsonValidationErrors([
+        'detalles.0.numero_diente',
+    ]);
+
+    $this->assertDatabaseCount('consultas', 0);
+    $this->assertDatabaseCount('consulta_detalles', 0);
+}
 
 }

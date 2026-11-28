@@ -1,0 +1,227 @@
+.historial-consultas {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 2px solid #dce3eb;
+  color: #171735;
+}
+
+/* Encabezado del historial */
+
+.historial-consultas-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.historial-consultas-encabezado h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #171735;
+}
+
+.historial-consultas-encabezado span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Tarjetas de consultas */
+
+.historial-consulta {
+  border: 1px solid #dce3eb;
+  border-radius: 8px;
+  background: #ffffff;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.historial-consulta-cabecera {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  background: #f4f6fa;
+}
+
+.historial-consulta-cabecera strong {
+  display: block;
+  font-size: 17px;
+  color: #171735;
+}
+
+.historial-consulta-numero {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* Estado de la consulta */
+
+.historial-estado-activa {
+  background: #dcfce7;
+  color: #166534;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.historial-estado-anulada {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* Botón ver detalle */
+
+.historial-ver-detalle {
+  background: #171735;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.historial-ver-detalle:hover {
+  background: #303055;
+}
+
+/* Contenido desplegable */
+
+.historial-consulta-detalle {
+  padding: 20px;
+  border-top: 1px solid #dce3eb;
+}
+
+.historial-consulta-detalle h4 {
+  color: #171735;
+  font-size: 15px;
+  margin: 18px 0 10px;
+}
+
+.historial-consulta-detalle h4:first-child {
+  margin-top: 0;
+}
+
+.historial-consulta-detalle p {
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Tabla de tratamientos */
+
+.historial-tabla-contenedor {
+  overflow-x: auto;
+  border: 1px solid #dce3eb;
+  border-radius: 6px;
+}
+
+.historial-tabla {
+  width: 100%;
+  min-width: 360px;
+  border-collapse: collapse;
+}
+
+.historial-tabla th {
+  background: #171735;
+  color: #ffffff;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.historial-tabla td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.historial-tabla tbody tr:nth-child(even) {
+  background: #f4f6fa;
+}
+
+.historial-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Observaciones */
+
+.historial-observaciones {
+  background: #f4f6fa;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 15px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Consultas anuladas */
+
+.historial-consulta-anulada {
+  border-color: #fecaca;
+}
+
+.historial-aviso-anulacion {
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 15px;
+  border-top: 1px solid #fecaca;
+  overflow-wrap: anywhere;
+}
+
+.historial-aviso-anulacion p {
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+/* Mensajes */
+
+.historial-consultas-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 15px;
+}
+
+.historial-consultas-vacio {
+  background: #f4f6fa;
+  color: #64748b;
+  padding: 20px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* Pantallas pequeñas */
+
+@media (max-width: 600px) {
+  .historial-consulta-cabecera {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .historial-consulta-detalle {
+    padding: 12px;
+  }
+
+  .historial-ver-detalle {
+    width: 100%;
+  }
+}
