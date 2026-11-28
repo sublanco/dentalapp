@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Consulta extends Model
 {
@@ -33,5 +34,10 @@ class Consulta extends Model
     public function anuladaPor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'anulada_por');
+    }
+
+    public function detalles(): HasMany
+    {
+        return $this->hasMany(ConsultaDetalle::class);
     }
 }
