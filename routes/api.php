@@ -46,5 +46,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/turnos', [TurnoController::class, 'store']);
     Route::put('/turnos/{id}', [TurnoController::class, 'update']);
     Route::delete('/turnos/{id}', [TurnoController::class, 'destroy']);
+    Route::get('/consultas/{id}/versiones', [ConsultaController::class, 'versiones']);
 
 });

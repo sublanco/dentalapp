@@ -40,4 +40,11 @@ class Consulta extends Model
     {
         return $this->hasMany(ConsultaDetalle::class);
     }
+    public function versiones(): HasMany
+{
+    return $this->hasMany(
+        ConsultaVersion::class,
+        'consulta_id'
+    );
+}
 }
