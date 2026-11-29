@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "../api";
 import "./HistorialConsultas.css";
+import ConsultaDelDia from "./ConsultaDelDia";
 
 function formatearFecha(fecha) {
   if (!fecha) return "";
 
   return fecha.slice(0, 10).split("-").reverse().join("/");
 }
-
-function HistorialConsultas({ pacienteId, revision = 0 }) {
+function HistorialConsultas({
+  pacienteId,
+  revision = 0,
+  pacienteArchivado = false,
+  onConsultaActualizada,
+}) {
   const [consultas, setConsultas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [expandidas, setExpandidas] = useState([]);
-
+  const [consultaEnEdicion, setConsultaEnEdicion] = useState(null);
   useEffect(() => {
     let cancelado = false;
 
@@ -63,6 +68,24 @@ function HistorialConsultas({ pacienteId, revision = 0 }) {
     );
   }
 
+  function iniciarEdicion(consulta) {
+    if (pacienteArchivado || consulta.anulada) {
+      return;
+    }
+
+    if (consultaEnEdicion !== null) {
+      return;
+    }
+
+    setConsultaEnEdicion(consulta.id);
+
+    setExpandidas((anteriores) =>
+      anteriores.includes(consulta.id)
+        ? anteriores
+        : [...anteriores, consulta.id]
+    );
+  }
+
   return (
     <div className="historial-consultas">
 
@@ -98,11 +121,10 @@ function HistorialConsultas({ pacienteId, revision = 0 }) {
         return (
           <article
             key={consulta.id}
-            className={`historial-consulta ${
-              consulta.anulada
-                ? "historial-consulta-anulada"
-                : ""
-            }`}
+            className={`historial-consulta ${consulta.anulada
+              ? "historial-consulta-anulada"
+              : ""
+              }`}
           >
 
             <div className="historial-consulta-cabecera">
@@ -127,6 +149,7 @@ function HistorialConsultas({ pacienteId, revision = 0 }) {
                 {consulta.anulada ? "Anulada" : "Activa"}
               </span>
 
+
               <button
                 type="button"
                 className="historial-ver-detalle"
@@ -137,6 +160,18 @@ function HistorialConsultas({ pacienteId, revision = 0 }) {
                   ? "Ocultar detalle"
                   : "Ver detalle"}
               </button>
+
+              {!pacienteArchivado && !consulta.anulada && (
+                <button
+                  type="button"
+                  className="historial-modificar"
+                  disabled={consultaEnEdicion !== null}
+                  onClick={() => iniciarEdicion(consulta)}
+                >
+                  Modificar
+                </button>
+              )}
+
 
             </div>
 
@@ -162,6 +197,35 @@ function HistorialConsultas({ pacienteId, revision = 0 }) {
 
               </div>
             )}
+
+            {consultaEnEdicion === consulta.id &&
+              !pacienteArchivado &&
+              !consulta.anulada && (
+                <div className="historial-formulario-edicion">
+
+                  <h4>Modificar consulta N° {consulta.id}</h4>
+
+                  <p>
+                    Los datos anteriores se conservarán
+                    automáticamente en el historial de modificaciones.
+                  </p>
+
+                  <ConsultaDelDia
+                    key={`editar-${consulta.id}`}
+                    pacienteId={pacienteId}
+                    consultaEditar={consulta}
+                    onCancelarEdicion={() =>
+                      setConsultaEnEdicion(null)
+                    }
+                    onConsultaGuardada={() => {
+                      setConsultaEnEdicion(null);
+                      onConsultaActualizada?.();
+                    }}
+                  />
+
+                </div>
+              )}
+
 
             {expandida && (
               <div className="historial-consulta-detalle">

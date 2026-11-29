@@ -225,3 +225,51 @@
     width: 100%;
   }
 }
+
+/* Botón modificar consulta */
+
+.historial-modificar {
+    background-color: #171735;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.historial-modificar:hover:not(:disabled) {
+    background-color: #30305c;
+}
+
+.historial-modificar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Formulario de modificación */
+
+.historial-formulario-edicion {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #f5f7fb;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #171735;
+    border-radius: 8px;
+}
+
+.historial-formulario-edicion > h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #171735;
+    font-size: 18px;
+}
+
+.historial-formulario-edicion > p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}

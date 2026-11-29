@@ -209,11 +209,17 @@ function PacientePanel() {
                     />
                 )}
 
+
                 <HistorialConsultas
                     key={`historial-${paciente.id}`}
                     pacienteId={paciente.id}
                     revision={revisionConsultas}
+                    pacienteArchivado={Number(paciente.archivado) === 1}
+                    onConsultaActualizada={() =>
+                        setRevisionConsultas((anterior) => anterior + 1)
+                    }
                 />
+
             </section>
 
             {/* 3. Historia clínica */}

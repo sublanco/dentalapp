@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { apiFetch } from "../api";
 import "./ConsultaDelDia.css";
 const dientesPermanentes = [
@@ -34,22 +34,41 @@ function filaVacia() {
     };
 }
 
-function ConsultaDelDia({ pacienteId, onConsultaGuardada }) {
-    const [fecha, setFecha] = useState(fechaActual);
-    const [detalles, setDetalles] = useState([filaVacia()]);
-    const [observaciones, setObservaciones] = useState("");
+function ConsultaDelDia({
+    pacienteId,
+    onConsultaGuardada,
+    consultaEditar = null,
+    onCancelarEdicion,
+}) {
+    const idFormulario = useId();
+
+    const modoEdicion = consultaEditar !== null;
+
+    const [fecha, setFecha] = useState(() =>
+        consultaEditar?.fecha_consulta
+            ? consultaEditar.fecha_consulta.slice(0, 10)
+            : fechaActual()
+    );
+
+    const [detalles, setDetalles] = useState(() =>
+        consultaEditar?.detalles?.length > 0
+            ? consultaEditar.detalles.map((detalle) => ({
+                numero_diente: String(
+                    detalle.numero_diente ?? ""
+                ),
+                cara: detalle.cara ?? "",
+                codigo: String(detalle.codigo ?? ""),
+            }))
+            : [filaVacia()]
+    );
+
+    const [observaciones, setObservaciones] = useState(
+        consultaEditar?.observaciones ?? ""
+    );
+
     const [guardando, setGuardando] = useState(false);
     const [error, setError] = useState("");
     const [mensaje, setMensaje] = useState("");
-
-    function agregarFila() {
-        setMensaje("");
-
-        setDetalles((anteriores) => [
-            ...anteriores,
-            filaVacia(),
-        ]);
-    }
 
     function modificarFila(indice, campo, valor) {
         setMensaje("");
@@ -78,6 +97,14 @@ function ConsultaDelDia({ pacienteId, onConsultaGuardada }) {
         setDetalles([filaVacia()]);
         setObservaciones("");
     }
+    function agregarFila() {
+        setMensaje("");
+
+        setDetalles((anteriores) => [
+            ...anteriores,
+            filaVacia(),
+        ]);
+    }
 
     async function guardarConsulta(e) {
         e.preventDefault();
@@ -100,15 +127,26 @@ function ConsultaDelDia({ pacienteId, onConsultaGuardada }) {
                     fila.codigo
             );
 
+        const tieneDatosAnteriores =
+            modoEdicion &&
+            Boolean(
+                consultaEditar.motivo_consulta?.trim() ||
+                consultaEditar.diagnostico?.trim() ||
+                consultaEditar.tratamiento?.trim()
+            );
+
         if (
             tratamientos.length === 0 &&
-            !observaciones.trim()
+            !observaciones.trim() &&
+            !tieneDatosAnteriores
         ) {
             setError(
                 "Ingresá un tratamiento o una observación antes de guardar."
             );
             return;
         }
+
+
 
         if (tratamientos.some((fila) => !fila.codigo)) {
             setError(
@@ -131,10 +169,18 @@ function ConsultaDelDia({ pacienteId, onConsultaGuardada }) {
         try {
             setGuardando(true);
 
-            const respuesta = await apiFetch("/api/consultas", {
-                method: "POST",
+
+            const url = modoEdicion
+                ? `/api/consultas/${consultaEditar.id}`
+                : "/api/consultas";
+
+            const metodo = modoEdicion ? "PUT" : "POST";
+
+            const respuesta = await apiFetch(url, {
+                method: metodo,
                 body: JSON.stringify(datos),
             });
+
 
             const resultado = await respuesta.json();
 
@@ -153,9 +199,14 @@ function ConsultaDelDia({ pacienteId, onConsultaGuardada }) {
                 return;
             }
 
-            limpiarFormulario();
 
-            setMensaje("Consulta guardada correctamente.");
+            if (modoEdicion) {
+                setMensaje("Consulta modificada correctamente.");
+            } else {
+                limpiarFormulario();
+                setMensaje("Consulta guardada correctamente.");
+            }
+
 
             if (onConsultaGuardada) {
                 onConsultaGuardada();
@@ -179,12 +230,12 @@ function ConsultaDelDia({ pacienteId, onConsultaGuardada }) {
                 >
 
                     <div className="consulta-dia-fecha">
-                        <label htmlFor="consulta-fecha">
+                        <label htmlFor={`${idFormulario}-fecha`}>
                             Fecha de consulta
                         </label>
 
                         <input
-                            id="consulta-fecha"
+                            id={`${idFormulario}-fecha`}
                             type="date"
                             value={fecha}
                             onChange={(e) => {
@@ -307,15 +358,12 @@ function ConsultaDelDia({ pacienteId, onConsultaGuardada }) {
                     >
                         + Agregar renglón
                     </button>
-
                     <div className="consulta-dia-observaciones">
-
-                        <label htmlFor="consulta-observaciones">
+                        <label htmlFor={`${idFormulario}-observaciones`}>
                             Observaciones
                         </label>
-
                         <textarea
-                            id="consulta-observaciones"
+                            id={`${idFormulario}-observaciones`}
                             rows={5}
                             value={observaciones}
                             onChange={(e) => {
@@ -354,21 +402,29 @@ function ConsultaDelDia({ pacienteId, onConsultaGuardada }) {
                         >
                             {guardando
                                 ? "Guardando..."
-                                : "Guardar consulta"}
+                                : modoEdicion
+                                    ? "Guardar cambios"
+                                    : "Guardar consulta"}
                         </button>
 
                         <button
                             type="button"
                             className="consulta-dia-limpiar"
                             onClick={() => {
-                                if (window.confirm("¿Limpiar los datos ingresados?")) {
-                                    limpiarFormulario();
-                                    setError("");
-                                    setMensaje("");
+                                if (modoEdicion) {
+                                    if (window.confirm("¿Cancelar la modificación?")) {
+                                        onCancelarEdicion?.();
+                                    }
+                                } else {
+                                    if (window.confirm("¿Limpiar los datos ingresados?")) {
+                                        limpiarFormulario();
+                                        setError("");
+                                        setMensaje("");
+                                    }
                                 }
                             }}
                         >
-                            Limpiar
+                            {modoEdicion ? "Cancelar" : "Limpiar"}
                         </button>
 
                     </div>
